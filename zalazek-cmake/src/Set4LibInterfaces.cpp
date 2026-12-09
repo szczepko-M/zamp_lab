@@ -37,3 +37,16 @@ shared_ptr<LibInterface> Set4LibInterfaces::FindPlugin(const string &CmdName) co
   
   return it->second;
 }
+
+void Set4LibInterfaces::PrintSyntaxes() const
+{
+  cout << "Obslugiwane polecenia:" << endl;
+
+  for (const_iterator Item = begin(); Item != end(); ++Item){
+    unique_ptr<AbstractInterp4Command> pInterp(Item->second->CreateInterp());
+    if (!pInterp) continue;
+
+    cout << " " << Item->first << ":" << endl;
+    pInterp->PrintSyntax();
+  }
+}
