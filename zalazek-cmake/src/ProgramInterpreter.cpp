@@ -18,12 +18,47 @@ static const char *PluginNames[] = {
     "libInterp4Pause.so"
 };
 
-bool ProgramInterpreter::Init(){
-    for(const char *pName : PluginNames){
-        if(!_LibManager.AddPlugin(pName)){
+bool ProgramInterpreter::LoadScene(const Configuration &Config){
+    for(const ObjectDesc &D : Config.GetObjects()){
+        shared_ptr<GeomObject> pObj = make_shared<GeomObject>(
+            D.Name, D.Type, D.Trans_m, D.RotXYZ_deg, D.Scale, D.Shift, D.RGB);
+
+        if(!_Scn.AddGeomObj(pObj)){
             return false;
         }
-    }   
+    }
+
+    return _Scn.CheckKinematicChains();
+}
+
+bool ProgramInterpreter::LoadPlugins(const Configuration &Config){
+    for(const string &LibName : Config.GetLibNames()){
+        if(!_LibManager.AddPlugin(LibName)){
+            return false;
+        }
+    }
+
+    return true;
+}
+
+bool ProgramInterpreter::Init(const string &ConfigDir){
+    Configuration Config;
+    const string Dir = ConfigDir.empty() ? "." : ConfigDir;
+
+    if(!ReadConfigFile(Dir + "/config.xml", Dir + "/config.xsd", Config)){
+        return false;
+    }
+
+    // --- zaczytanie obiektów z plików do sceny oraz załadowanie pluginów ---
+    if(!LoadScene(Config) || !LoadPlugins(Config)){
+        return false;
+    }
+
+    _LibManager.PrintSyntaxes();
+    _ComChannel.print("\nScena:");
+    _Scn.PrintAll(_ComChannel);
+    _ComChannel.print("");
+
     return true;
 }
 

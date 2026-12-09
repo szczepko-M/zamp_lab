@@ -10,8 +10,12 @@
 
 using namespace std;
 
-static const char *DefaultCmdFile_1 = "../zalazek-cmake/opis_dzialan_1.cmd";
-static const char *DefaultCmdFile_2 = "../zalazek-cmake/opis_dzialan_2.cmd";
+#ifndef DEFAULT_CMD_DIR
+#define DEFAULT_CMD_DIR "."
+#endif
+
+static const char *DefaultCmdFile_1 = DEFAULT_CMD_DIR "/opis_dzialan_1.cmd";
+static const char *DefaultCmdFile_2 = DEFAULT_CMD_DIR "/opis_dzialan_2.cmd";
 
 // --- funkcja do thread'a ---
 static void RunProgram(ProgramInterpreter &Interp, const char* cmdfilename, bool &result){
@@ -19,12 +23,20 @@ static void RunProgram(ProgramInterpreter &Interp, const char* cmdfilename, bool
 }
 
 int main(int argc, char **argv){
-  const char* CmdFileName_1 = (argc > 2) ? argv[1] : DefaultCmdFile_1;
-  const char* CmdFileName_2 = (argc > 2) ? argv[2] : DefaultCmdFile_2;
+  if(argc != 2 && argc != 4){
+    cerr << "Uzycie: " << argv[0]
+         << " kartoteka_konf [plik_polecen_1 plik_polecen_2]" << endl
+         << "  kartoteka_konf  - kartoteka zawierajaca pliki config.xml i config.xsd" << endl;
+    return 1;
+  }
+
+  const char* ConfigDir = argv[1];
+  const char* CmdFileName_1 = (argc == 4) ? argv[2] : DefaultCmdFile_1;
+  const char* CmdFileName_2 = (argc == 4) ? argv[3] : DefaultCmdFile_2;
 
   ProgramInterpreter prog_interp;
 
-  if(!prog_interp.Init()){
+  if(!prog_interp.Init(ConfigDir)){
     return 1;
   }
 
