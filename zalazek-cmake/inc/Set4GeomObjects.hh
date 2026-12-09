@@ -14,6 +14,11 @@ class Set4GeomObjects : public std::map<std::string, std::shared_ptr<GeomObject>
         bool AddGeomObj(const std::string &ObjName);
         std::shared_ptr<GeomObject> FindGeomObj(const std::string &ObjName) const;
 
+        bool AddGeomObj(std::shared_ptr<GeomObject> pObj);
+
+        bool ChekKinematicChains() const;
+
+        void PrintAll(ComChannel &Channel) const;
 };
 
 

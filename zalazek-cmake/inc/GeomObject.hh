@@ -18,11 +18,12 @@ class GeomObject {
     public:
         GeomObject() = default;
         explicit GeomObject(const std::string& Name,
-                            const g3d::Vector& Pos_m = g3d::Vector(),
-                            const g3d::Vector& RotAng_deg = g3d::Vector(),
-                            const g3d::Vector& Scale = g3d::Vector(),
-                            const g3d::Vector& Shift = g3d::Vector(),
-                            const g3d::Vector& RGB = g3d::Vector()
+                            const std::string& Type = "Cuboid";
+                            const g3d::Vector& Pos_m = g3d::Vector(0.0, 0.0, 0.0),
+                            const g3d::Vector& RotAng_deg = g3d::Vector(0.0, 0.0, 0.0),
+                            const g3d::Vector& Scale = g3d::Vector(1.0, 1.0, 1.0),
+                            const g3d::Vector& Shift = g3d::Vector(0.0, 0.0, 0.0),
+                            const g3d::Vector& RGB = g3d::Vector(128.0, 128.0, 128.0)
                         );
         
         const std::string& GetName() const {return _Name;};
@@ -38,6 +39,8 @@ class GeomObject {
         g3d::Vector& UseShift() {return _Shift;};
         g3d::Vector& UseRGB() {return _RGB;};
 
+        std::string InfoString() const;
+        
         void lock(){_Guard.lock();};
         void unlock(){_Guard.unlock();};
 };

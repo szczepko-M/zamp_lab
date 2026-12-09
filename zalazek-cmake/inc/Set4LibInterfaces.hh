@@ -12,6 +12,8 @@ class Set4LibInterfaces
   bool AddPlugin(const std::string &LibName);
 
   std::shared_ptr<LibInterface> FindPlugin(const std::string &CmdName) const;
+
+  void PrintSyntaxes() const;
 };
 
 #endif
