@@ -8,7 +8,7 @@ using namespace std;
 bool Set4GeomObjects::AddGeomObj(const std::string &ObjName){
     shared_ptr<GeomObject> pObj;
 
-    lock_guard<mutex> Lock(_MapGuard);
+    //lock_guard<mutex> Lock(_MapGuard);
 
     try {
         pObj = make_shared<GeomObject>(ObjName);
