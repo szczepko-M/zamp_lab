@@ -7,6 +7,17 @@ Kompilacja (cmake):
    3.  cmake ../zalazek-cmake
    4.  cmake --build .
 
+
+Nowa Kompilacja (xerces):
+   1. cd build
+   2. rm -fr *
+   3. cmake ../zalazek-cmake \
+  -DCMAKE_PREFIX_PATH=$HOME/xerces \
+  -DCMAKE_CXX_FLAGS="-I$HOME/xerces/include" \
+  -DCMAKE_EXE_LINKER_FLAGS="-L$HOME/xerces/lib"
+  4. make
+  5. wywołanie programu
+
 Uruchomienie (z katalogu build):
    ./cmds_interpreter                                  # czyta opis_dzialan.cmd
    ./cmds_interpreter examples/nieznane_polecenie.cmd  # przyklad bledu

@@ -7,6 +7,8 @@
 #include <memory>
 #include <mutex>
 
+#include "ComChannel.hh"
+
 class Set4GeomObjects : public std::map<std::string, std::shared_ptr<GeomObject>> {
     mutable std::mutex _MapGuard;
 
@@ -16,7 +18,7 @@ class Set4GeomObjects : public std::map<std::string, std::shared_ptr<GeomObject>
 
         bool AddGeomObj(std::shared_ptr<GeomObject> pObj);
 
-        bool ChekKinematicChains() const;
+        bool CheckKinematicChains() const;
 
         void PrintAll(ComChannel &Channel) const;
 };

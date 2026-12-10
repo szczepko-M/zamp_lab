@@ -8,7 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 add_compile_options(-Wall -Wextra -pedantic)
 
-find_package(XercesC REQUIRED)
+find_package(XercesC 3.2.0 REQUIRED)
 
 add_subdirectory(plugin)
 
@@ -21,11 +21,11 @@ add_executable(${PROJ_NAME}
   src/ProgramInterpreter.cpp
   src/GeomObject.cpp
   src/ComChannel.cpp
-  src/xlinterp.cpp
+  src/xmlinterp.cpp
   )
 
-target_link_libraries(${PROJ_NAME} ${CMAKE_DL_LIBS} XercesC:XercesC)
-
+# target_link_libraries(${PROJ_NAME} ${CMAKE_DL_LIBS} XercesC:XercesC)
+target_link_libraries(${PROJECT_NAME} xerces-c)
 
 target_compile_definitions(${PROJ_NAME} PRIVATE
   DEFAULT_CMD_DIR="${PROJECT_SOURCE_DIR}")

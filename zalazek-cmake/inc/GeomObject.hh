@@ -7,18 +7,19 @@
 
 class GeomObject {
     private:
+        std::string _Name;
+        std::string _Type;
         g3d::Vector _Pos_m;
         g3d::Vector _RotAng_deg;
-        std::string _Name;
         g3d::Vector _Scale;
         g3d::Vector _Shift;
-        g3D::Vector _RGB;
+        g3d::Vector _RGB;
         std::mutex _Guard;
 
     public:
         GeomObject() = default;
         explicit GeomObject(const std::string& Name,
-                            const std::string& Type = "Cuboid";
+                            const std::string& Type = "Cuboid",
                             const g3d::Vector& Pos_m = g3d::Vector(0.0, 0.0, 0.0),
                             const g3d::Vector& RotAng_deg = g3d::Vector(0.0, 0.0, 0.0),
                             const g3d::Vector& Scale = g3d::Vector(1.0, 1.0, 1.0),

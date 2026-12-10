@@ -1,4 +1,5 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/cmds_interpreter.dir/link.d"
   "CMakeFiles/cmds_interpreter.dir/src/ComChannel.cpp.o"
   "CMakeFiles/cmds_interpreter.dir/src/ComChannel.cpp.o.d"
   "CMakeFiles/cmds_interpreter.dir/src/GeomObject.cpp.o"
@@ -13,6 +14,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/cmds_interpreter.dir/src/Set4LibInterfaces.cpp.o.d"
   "CMakeFiles/cmds_interpreter.dir/src/main.cpp.o"
   "CMakeFiles/cmds_interpreter.dir/src/main.cpp.o.d"
+  "CMakeFiles/cmds_interpreter.dir/src/xmlinterp.cpp.o"
+  "CMakeFiles/cmds_interpreter.dir/src/xmlinterp.cpp.o.d"
   "cmds_interpreter"
   "cmds_interpreter.pdb"
 )

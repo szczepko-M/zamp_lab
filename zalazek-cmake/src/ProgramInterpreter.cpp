@@ -1,6 +1,7 @@
 // #include "Set4LibInterfaces.hh"
 // #include "Set4GeomObjects.hh"
 #include "ProgramInterpreter.hh"
+#include "xmlinterp.hh"
 //#include <stream>
 #include <iostream>
 #include <fstream>
