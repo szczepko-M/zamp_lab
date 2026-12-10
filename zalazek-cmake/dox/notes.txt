@@ -131,3 +131,28 @@ można przeciążyć operator przesunięcia prawostronnego ( >> ), żeby uzyska�
     IStrm >> Type >> Name >> Shift
 
 zalążek można zintegrować z własnym programem (yay)
+
+=== 10.12.2026 ===
+
+do serwera graficznego można podłączyć się po localhoście
+
+"telnet localhost 6217"
+
+"rlwrap" -> ?
+
+"rlwrap -S 'Prompt> ' telnet localhost 6217" - prostsza komunikacja z serwerem graficznym, historia wpisanych poleceń, etc.
+
+przetestować połączenie z serwerem graficznym
+
+-- kolejny etap --
+
+~blok polceń równoległych
+
+> w wersji podstawowej tylko pojedyncze zrównoleglenie poleceń
+
+> w wersji rozszerzonej wielokrtne zrównoleglenie poleceń (zagnieżdżenia)
+
+- poprawić printowanie na stdout podczas wykonywania wtyczek
+- sprawdzić mutexy na wtyczkach
+
+~ dla ciekawskich -> getopt (man 3 getopt) - parsowanie opcji programu
